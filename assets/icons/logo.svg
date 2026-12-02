@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="شعار دار العطور">
+  <rect x="17" y="5" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M20 10V14.5C20 15.2 19.5 15.8 18.8 16.1C13.6 18.2 10 23.2 10 29C10 36.7 16.3 43 24 43C31.7 43 38 36.7 38 29C38 23.2 34.4 18.2 29.2 16.1C28.5 15.8 28 15.2 28 14.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 22C24 22 28.5 26 28.5 30C28.5 32.5 26.5 34.5 24 34.5C21.5 34.5 19.5 32.5 19.5 30C19.5 26 24 22 24 22Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="15" y1="38.5" x2="33" y2="38.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.65"/>
+</svg>

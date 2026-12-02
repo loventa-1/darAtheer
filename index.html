@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دار عطور عربية فاخرة تقدم توليفات عطرية نادرة من أنقى الزيوت الشرقية والزهور الطبيعية.">
+  <meta name="theme-color" content="#f7e1d7">
+  <title>دار أثير | عطور شرقية فاخرة</title>
+
+  <!-- Prevent flash of incorrect theme before stylesheet paints -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('perfume_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#22223b' : '#f7e1d7');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <!-- Optimized Google Fonts: Alexandria (Headings) & IBM Plex Sans Arabic (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- Header & Responsive Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="العودة إلى الرئيسية">
+        <span class="brand-logo-wrap" id="header-brand-logo" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="header-brand-name">دار أثير</span>
+          <span class="brand-tagline" id="header-brand-tagline"></span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list" id="desktop-nav-list"></ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button
+          type="button"
+          class="icon-btn theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-label="تبديل المظهر"
+          title="تبديل المظهر"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Favorites Drawer Trigger -->
+        <button
+          type="button"
+          class="icon-btn"
+          id="favorites-toggle-btn"
+          aria-label="المفضلة"
+          aria-controls="favorites-drawer"
+          aria-expanded="false"
+          title="المفضلة"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="counter-badge" id="favorites-count" hidden>0</span>
+        </button>
+
+        <!-- Shopping Cart Drawer Trigger -->
+        <button
+          type="button"
+          class="icon-btn"
+          id="cart-toggle-btn"
+          aria-label="سلة التسوق"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+          title="سلة التسوق"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="counter-badge" id="cart-count" hidden>0</span>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="فتح القائمة"
+          aria-controls="mobile-nav-drawer"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="section-eyebrow" id="hero-eyebrow"></p>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary" id="hero-primary-cta"></a>
+            <button type="button" class="btn btn-secondary" id="hero-secondary-cta"></button>
+          </div>
+
+          <ul class="hero-notes" id="hero-notes" aria-label="أبرز المكونات العطرية"></ul>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-frame">
+            <img
+              id="hero-image"
+              src="assets/images/hero.webp"
+              alt=""
+              width="1440"
+              height="810"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Features Section -->
+    <section class="features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head section-head-compact">
+          <p class="section-eyebrow" id="features-eyebrow"></p>
+          <h2 class="section-title" id="features-title"></h2>
+        </div>
+        <div class="features-grid" id="features-grid"></div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head products-head">
+          <div>
+            <p class="section-eyebrow" id="products-eyebrow"></p>
+            <h2 class="section-title" id="products-title"></h2>
+            <p class="section-subtitle" id="products-subtitle"></p>
+          </div>
+          <div class="category-filters" id="category-filters" role="tablist" aria-label="تصفية العطور حسب الفئة"></div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+        <div class="empty-state" id="products-empty" hidden>
+          <p>لا توجد عطور متاحة في هذه الفئة حالياً.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="offers-section" id="offers" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="offer-card">
+          <div class="offer-content">
+            <div class="offer-badges">
+              <span class="section-eyebrow" id="offer-eyebrow"></span>
+              <span class="offer-discount-badge" id="offer-discount-badge"></span>
+            </div>
+            <h2 class="offer-title" id="offer-title"></h2>
+            <p class="offer-description" id="offer-description"></p>
+            <div class="offer-actions">
+              <button type="button" class="btn btn-primary" id="offer-cta-btn"></button>
+            </div>
+          </div>
+          <div class="offer-media">
+            <img
+              id="offer-image"
+              src="assets/images/offer.webp"
+              alt=""
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-story">
+          <p class="section-eyebrow" id="about-eyebrow"></p>
+          <h2 class="section-title" id="about-title"></h2>
+          <p class="about-description" id="about-description"></p>
+        </div>
+
+        <div class="about-details">
+          <div class="about-commitment">
+            <h3 class="about-commitment-title" id="about-commitment-title"></h3>
+            <p class="about-commitment-text" id="about-commitment-text"></p>
+          </div>
+          <div class="about-highlights" id="about-highlights"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-intro">
+            <p class="section-eyebrow" id="contact-eyebrow"></p>
+            <h2 class="section-title" id="contact-title"></h2>
+            <p class="contact-subtitle" id="contact-subtitle"></p>
+            <button type="button" class="btn btn-primary contact-whatsapp-btn" id="contact-whatsapp-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span id="contact-whatsapp-label"></span>
+            </button>
+          </div>
+
+          <div class="contact-channels" id="contact-channels"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-link footer-brand-link">
+            <span class="brand-logo-wrap" id="footer-brand-logo" aria-hidden="true"></span>
+            <span class="brand-name" id="footer-brand-name"></span>
+          </a>
+          <p class="footer-brand-desc" id="footer-brand-desc"></p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-heading" id="footer-nav-heading">روابط سريعة</h3>
+          <ul class="footer-nav-list" id="footer-nav-list"></ul>
+        </div>
+
+        <div class="footer-social-col" id="footer-social-col">
+          <h3 class="footer-heading" id="footer-social-heading">تابعنا</h3>
+          <div class="footer-social-list" id="footer-social-list"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright" id="footer-copyright"></p>
+        <div class="footer-developer" id="footer-developer"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop for Drawers & Modals -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside
+    class="drawer drawer-nav"
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mobile-nav-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="mobile-nav-title">القائمة</h2>
+      <button type="button" class="icon-btn drawer-close-btn" data-close-drawer="mobile-nav-drawer" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <ul class="mobile-nav-list" id="mobile-nav-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Shopping Cart Drawer -->
+  <aside
+    class="drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h2 class="drawer-title" id="cart-drawer-title">سلة التسوق</h2>
+        <span class="drawer-subtitle" id="cart-items-summary"></span>
+      </div>
+      <button type="button" class="icon-btn drawer-close-btn" data-close-drawer="cart-drawer" aria-label="إغلاق سلة التسوق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cart-drawer-body">
+      <div class="drawer-empty" id="cart-empty-state" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <p class="empty-title">سلة التسوق فارغة</p>
+        <p class="empty-text">أضف عطرك المفضل من مجموعتنا لتبدأ طلبك.</p>
+        <button type="button" class="btn btn-secondary" id="cart-browse-btn">تصفح العطور</button>
+      </div>
+      <ul class="cart-list" id="cart-list"></ul>
+    </div>
+
+    <div class="drawer-footer" id="cart-drawer-footer" hidden>
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>المجموع الفرعي</span>
+          <span id="cart-subtotal"></span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>إجمالي الطلب</span>
+          <strong id="cart-total"></strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="whatsapp-checkout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>إتمام الطلب عبر واتساب</span>
+      </button>
+
+      <p class="checkout-note">سيتم فتح محادثة واتساب مجهزة بتفاصيل طلبك لتأكيد الإرسال.</p>
+    </div>
+  </aside>
+
+  <!-- Favorites Drawer -->
+  <aside
+    class="drawer"
+    id="favorites-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="favorites-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h2 class="drawer-title" id="favorites-drawer-title">قائمة المفضلة</h2>
+        <span class="drawer-subtitle" id="favorites-items-summary"></span>
+      </div>
+      <button type="button" class="icon-btn drawer-close-btn" data-close-drawer="favorites-drawer" aria-label="إغلاق المفضلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="favorites-drawer-body">
+      <div class="drawer-empty" id="favorites-empty-state" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <p class="empty-title">قائمة المفضلة فارغة</p>
+        <p class="empty-text">اضغط على أيقونة القلب لحفظ العطور التي تنال إعجابك.</p>
+        <button type="button" class="btn btn-secondary" id="favorites-browse-btn">استكشاف العطور</button>
+      </div>
+      <ul class="favorites-list" id="favorites-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div
+    class="modal"
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button type="button" class="icon-btn modal-close-btn" id="modal-close-btn" aria-label="إغلاق التفاصيل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-content" id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
